@@ -23,25 +23,25 @@ Panoramic AOD mode was successfully activated.
 
 ## Test 2 — All-day AOD support
 
-**Result: Not supported by the tested firmware**
+**Result: This flag alone does not establish actual AOD timeout behavior.**
 
 Observed value:
 
 - oplus_keyguard_panoramic_aod_all_day_support = 0
 
-The firmware reported that native all-day panoramic AOD support was unavailable.
+Earlier documentation incorrectly treated this value as proof that AOD must turn off. That conclusion was not justified. The flag reports a firmware capability/status value; it does not, by itself, prove whether the configured AOD remains visible in real use.
 
 ## Test 3 — AOD timeout behavior
 
-**Result: Limitation confirmed**
+**Result: Previous conclusion withdrawn; owner reports persistent operation.**
 
 System logs showed:
 
 - Panoramic AOD becoming active.
 - Refresh-rate controller activity.
-- AOD subsequently becoming hidden.
+- Earlier logs were interpreted as AOD becoming hidden.
 
-The standard timeout behavior remained active.
+That interpretation conflicts with the device owner's report that AOD does not turn off. The log observation alone is insufficient to establish the normal user-visible timeout behavior.
 
 ## Test 4 — Sleep timeout configuration
 
@@ -54,7 +54,7 @@ Changing the Android sleep timeout does not establish permanent AOD operation.
 
 ## Test 5 — Long-term operation
 
-**Status: Not fully tested**
+**Status: User reports that AOD remains on; detailed long-duration conditions are not yet documented.**
 
 Further testing is required:
 
@@ -66,19 +66,15 @@ Further testing is required:
 
 ## Final conclusion
 
-The OnePlus 12R supports Panoramic AOD activation, but the tested OxygenOS firmware reports no native all-day support.
-
-A reliable and reproducible permanent AOD solution has not yet been established.
-
-Further research is required.
+The device owner reports that AOD remains on on the tested OnePlus 12R. The earlier conclusion that the all-day support flag value of 0 proves that persistent AOD is impossible was incorrect and is withdrawn. The duration, AOD mode, charging state and reboot behavior still need to be recorded in a repeatable test.
 
 ## Test status
 
 | Test | Result |
 |---|---|
 | AOD activation | Confirmed |
-| Native all-day support | Unavailable |
-| Timeout limitation | Confirmed |
-| Permanent operation | Not verified |
+| All-day support flag | Recorded as 0; not conclusive about actual behavior |
+| Actual timeout behavior | Owner reports AOD remains on |
+| Persistent operation | Reported by device owner; detailed conditions pending |
 | Battery impact | Not measured |
 | Reboot persistence | Not tested |
