@@ -42,3 +42,15 @@ The value of `oplus_keyguard_panoramic_aod_all_day_support = 0` does not prove t
 ## Community
 
 Contributions and independent device testing are welcome.
+
+## Reproducing the reported ADB setting
+
+The project owner reports success with this exact command:
+
+```bash
+adb shell dumpsys activity service com.android.systemui/.keyguard.KeyguardService debug keep_aod_on 1
+```
+
+On the owner's OnePlus 12R (CPH2585, Android 16, OxygenOS 16.0.5.1302 EX01), this made both standard AOD and Panoramic AOD remain active, including after reboot.
+
+This is a user-confirmed result on one device. The command targets an internal SystemUI KeyguardService debug interface and may be build-specific; it is not an official or guaranteed-supported Android API. Use only if you understand the risk, verify the exact package/service on your own build, and do not assume it works on other devices or OxygenOS versions.
