@@ -32,7 +32,7 @@ OnePlus 12R — CPH2585
 
 **Research in progress.**
 
-A reliable permanent AOD solution has not yet been established.
+The device owner reports that AOD remains on. Earlier documentation incorrectly treated the firmware all-day support flag as proof that AOD must turn off; that conclusion has been withdrawn. The exact operating conditions and duration still need to be documented and independently reproduced.
 
 Our goal is to develop a reproducible, safe solution for the OnePlus community.
 
