@@ -94,3 +94,20 @@ MIT License.
 - [Инструкция по диагностическому скрипту Windows](scripts/README_RU.md)
 
 Англоязычные оригиналы сохранены рядом с русскими переводами.
+
+## Поисковые запросы и ключевые слова
+
+Этот проект посвящён исследованию следующих тем:
+
+- OnePlus 12R Always-On Display и настройка AOD в OxygenOS 16.
+- Как включить постоянный Always-On Display на OnePlus 12R.
+- Как убрать или обойти ограничение времени работы AOD.
+- Panoramic AOD на OnePlus 12R.
+- Always-On Display без root и без разблокировки загрузчика.
+- Диагностика AOD через ADB на Android 16.
+- Постоянно включённый экран блокировки OnePlus.
+- Исследование системных настроек и поведения AOD в OxygenOS.
+
+Английские поисковые термины: OnePlus 12R Always On Display, persistent AOD, AOD timeout, OxygenOS 16 AOD, Panoramic AOD, non-root AOD research, Android ADB diagnostics.
+
+> Важно: перечисленные фразы описывают тему исследования, а не гарантируют, что постоянный AOD уже удалось включить. На проверенной сборке OxygenOS штатная поддержка круглосуточного режима не подтверждена.
