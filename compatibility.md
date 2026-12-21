@@ -1,36 +1,34 @@
 # Compatibility — OnePlus AOD Research
 
-This page tracks devices and firmware versions for which AOD behavior has been reported or tested.
+## Reported device
 
-## Current device report
-
-| Device | Android | OxygenOS | Status |
+| Device | Android | OxygenOS | Result |
 |---|---|---|---|
-| OnePlus 12R CPH2585 | 16 | 16.0.5.1302 EX01 | Owner reports AOD remains on; duration, conditions and independent reproduction pending |
+| OnePlus 12R CPH2585 | 16 | 16.0.5.1302 (EX01) | Owner reports command works for standard and Panoramic AOD and persists after reboot |
 
-## Other devices
+## Other devices and builds
 
-| Device | Firmware | Status |
-|---|---|---|
-| OnePlus 12 | Unknown | Not tested |
-| OnePlus 12R | Other builds | Not tested |
-| OnePlus 13 | Unknown | Not tested |
-| OnePlus 13R | Unknown | Not tested |
+| Device / build | Status |
+|---|---|
+| Other OnePlus 12R builds | Not tested |
+| OnePlus 12 | Not tested |
+| OnePlus 13 / 13R | Not tested |
 
-## What to record
+## Command under test
 
-1. AOD mode (standard or Panoramic).
-2. Whether AOD remains visible while the phone is locked and untouched.
-3. Observation duration.
-4. Charging or battery state.
-5. Behavior after reboot.
-6. Battery consumption over a fixed period.
-7. Exact device model and OxygenOS build.
+```bash
+adb shell dumpsys activity service com.android.systemui/.keyguard.KeyguardService debug keep_aod_on 1
+```
 
-## Important
+The command uses an internal SystemUI debug interface. Compatibility with other builds is unknown.
 
-The value of `oplus_keyguard_panoramic_aod_all_day_support` alone does not prove whether AOD actually turns off. Real-world behavior must be observed.
+## What community testers should report
 
-A single-device report should remain labelled as an owner report until independently reproduced.
+- Exact device model and OxygenOS build.
+- Whether the command runs successfully.
+- Standard AOD result.
+- Panoramic AOD result.
+- Whether operation persists after reboot.
+- Observation duration and battery impact.
 
-Please submit reports through GitHub Issues with the exact device model, OxygenOS build, AOD mode, duration and test conditions.
+A result on one device does not establish compatibility across the OnePlus product line.
