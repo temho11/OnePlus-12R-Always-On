@@ -81,3 +81,16 @@ Root| Нет
 Лицензия
 
 MIT License.
+
+
+## Подробная документация на русском языке
+
+- [Сведения об устройстве](research/device_info_RU.md)
+- [Результаты испытаний AOD](research/test_results_RU.md)
+- [Протокол тестирования](research/test_protocol_RU.md)
+- [Диагностика через ADB](research/adb_diagnostics_RU.md)
+- [Таблица совместимости](compatibility_RU.md)
+- [Правила участия в проекте](CONTRIBUTING_RU.md)
+- [Инструкция по диагностическому скрипту Windows](scripts/README_RU.md)
+
+Англоязычные оригиналы сохранены рядом с русскими переводами.
