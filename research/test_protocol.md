@@ -1,78 +1,50 @@
-
 # AOD Test Protocol — OnePlus 12R
 
 ## Purpose
 
-Establish a repeatable procedure for testing Always-On Display behavior.
+Record a reproducible baseline and evaluate the reported `keep_aod_on` debug command.
 
-## Test environment
+## Test device details
 
-Record:
+Record model, Android version, full OxygenOS build, bootloader/root state, battery level and charging status.
 
-- Device model
-- Android version
-- OxygenOS build
-- OTA version
-- Battery level
-- Charging status
-- AOD settings
+## Baseline
 
-## Test 1 — Standard AOD
+1. Enable standard AOD in Settings and lock the phone.
+2. Record whether and when it turns off.
+3. Repeat with Panoramic AOD if available.
+4. Record charging state and battery level.
 
-1. Enable Always-On Display in Settings.
-2. Lock the phone.
-3. Observe whether AOD appears.
-4. Record how long it remains visible.
-5. Record whether it disappears automatically.
+## Apply the reported command
 
-## Test 2 — Panoramic AOD
+The command reported by the project owner is:
 
-1. Enable Panoramic AOD if available.
-2. Lock the phone.
-3. Observe the display.
-4. Record whether the full-screen AOD remains visible.
-5. Record any automatic hiding behavior.
+```bash
+adb shell dumpsys activity service com.android.systemui/.keyguard.KeyguardService debug keep_aod_on 1
+```
 
-## Test 3 — Charging behavior
+Run from a computer terminal after confirming ADB authorization. This uses an internal SystemUI debug interface and may be build-specific; do not assume compatibility.
 
-1. Repeat the previous tests while charging.
-2. Compare the results with battery operation.
-3. Record any differences.
+## After applying
 
-## Test 4 — Reboot persistence
-
-1. Restart the phone.
-2. Check whether AOD settings remain enabled.
-3. Repeat the standard AOD test.
-4. Record any changes.
-
-## Test 5 — Battery consumption
-
-Record battery percentage before and after a fixed test period.
-
-Do not compare results from different test durations.
+1. Test standard AOD while the phone is locked and untouched.
+2. Test Panoramic AOD separately.
+3. Record observation duration and charging state.
+4. Reboot the phone and repeat both tests.
+5. Record battery level before and after a fixed observation period.
 
 ## Results template
 
-| Test | Result |
+| Item | Result |
 |---|---|
-| Standard AOD | |
-| Panoramic AOD | |
-| Automatic timeout | |
-| Charging behavior | |
-| Reboot persistence | |
-| Battery impact | |
+| Device / build | |
+| AOD mode | |
+| Command result | |
+| Locked and untouched duration | |
+| Charging state | |
+| After reboot | |
+| Battery before / after | |
 
-## Reporting
+## Reporting and safety
 
-Submit results through GitHub Issues.
-
-Always include the exact OxygenOS build.
-
-Do not mark a feature as supported based on a single successful activation.
-
-## Safety
-
-Do not change undocumented system settings during baseline testing.
-
-Perform experiments separately and document every modification.
+Submit results through GitHub Issues. Do not publish IMEI, serial number, Android ID or personal data. A successful result on one device is not proof of compatibility across all OnePlus models or OxygenOS builds.
