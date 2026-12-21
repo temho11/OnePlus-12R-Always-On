@@ -78,3 +78,20 @@ The device owner reports that AOD remains on on the tested OnePlus 12R. The earl
 | Persistent operation | Reported by device owner; detailed conditions pending |
 | Battery impact | Not measured |
 | Reboot persistence | Not tested |
+
+## Test 6 — keep_aod_on setting
+
+**Result: successful owner observation; independent reproduction pending.**
+
+The OnePlus 12R owner reports that AOD started working and stopped turning off after applying the setting `keep_aod_on = 1`.
+
+Not yet recorded:
+- Exact command and method used to apply the setting.
+- AOD mode (standard or Panoramic).
+- Duration with the phone locked and untouched.
+- Charging state.
+- Persistence after reboot.
+- Battery impact.
+
+Do not publish `keep_aod_on 1` as a ready-to-run terminal command until its exact syntax and execution method are confirmed. Treat this as an owner-reported observation until reproduced by other users.
+
