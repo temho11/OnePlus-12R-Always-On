@@ -1,4 +1,3 @@
-
 # OnePlus 12R — Always-On Display Research
 
 Open-source research into persistent Always-On Display on OnePlus devices without root access.
@@ -30,21 +29,16 @@ OnePlus 12R — CPH2585
 
 ## Project status
 
-**Research in progress.**
+**Working AOD setting reported on the project device.**
 
-The device owner reports that AOD remains on. Earlier documentation incorrectly treated the firmware all-day support flag as proof that AOD must turn off; that conclusion has been withdrawn. The exact operating conditions and duration still need to be documented and independently reproduced.
+The device owner reports that applying `keep_aod_on = 1` through ADB made AOD stay on. The owner confirms that the setting remains effective after reboot and that both standard AOD and Panoramic AOD work.
 
-Our goal is to develop a reproducible, safe solution for the OnePlus community.
+This is a successful test on one OnePlus 12R. Independent reproduction on other devices and firmware builds is still needed. The exact ADB command syntax used to write the setting has not yet been recorded, so this repository does not present an unverified command for others to copy.
+
+## Important interpretation note
+
+The value of `oplus_keyguard_panoramic_aod_all_day_support = 0` does not prove that AOD actually turns off. The earlier conclusion based on that flag alone was incorrect and has been withdrawn.
 
 ## Community
 
 Contributions and independent device testing are welcome.
-
-## Newly reported working setting
-
-The device owner reports that AOD started working and stopped turning off after applying the setting `keep_aod_on = 1`.
-
-This is a user-observed result on the owner's OnePlus 12R, not yet independently reproduced. The exact command syntax or setting-write method, AOD mode, observation duration and reboot persistence still need to be recorded before recommending it to other users.
-
-Do not copy `keep_aod_on 1` as a terminal command until the exact syntax and execution method are confirmed.
-
