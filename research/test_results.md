@@ -52,3 +52,17 @@ The following should be measured before making broader claims:
 | Independent reproduction | Pending |
 | Exact command syntax | Not yet recorded |
 | Battery impact | Not measured |
+
+## Exact command used
+
+The owner supplied the exact command:
+
+```bash
+adb shell dumpsys activity service com.android.systemui/.keyguard.KeyguardService debug keep_aod_on 1
+```
+
+**Observed result on the project device:** both standard AOD and Panoramic AOD work and remain active after reboot.
+
+Device: OnePlus 12R CPH2585, Android 16, OxygenOS 16.0.5.1302 (EX01).
+
+This invokes an internal SystemUI KeyguardService debug interface. It is not a documented public Android API and may be build-specific. Independent testing is required before generalizing the result.
