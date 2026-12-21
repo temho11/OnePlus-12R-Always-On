@@ -39,3 +39,12 @@ Our goal is to develop a reproducible, safe solution for the OnePlus community.
 ## Community
 
 Contributions and independent device testing are welcome.
+
+## Newly reported working setting
+
+The device owner reports that AOD started working and stopped turning off after applying the setting `keep_aod_on = 1`.
+
+This is a user-observed result on the owner's OnePlus 12R, not yet independently reproduced. The exact command syntax or setting-write method, AOD mode, observation duration and reboot persistence still need to be recorded before recommending it to other users.
+
+Do not copy `keep_aod_on 1` as a terminal command until the exact syntax and execution method are confirmed.
+
