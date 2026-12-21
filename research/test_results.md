@@ -1,4 +1,3 @@
-
 # AOD Test Results — OnePlus 12R
 
 ## Test environment
@@ -9,89 +8,47 @@
 - Root: No
 - Access: ADB shell
 
-## Test 1 — Panoramic AOD activation
+## Test 1 — ADB setting keep_aod_on
 
-**Result: Confirmed**
+**Result: Successful on the project owner's device.**
 
-Observed settings:
+The owner reports that applying `keep_aod_on = 1` through ADB made AOD work and stop turning off.
 
-- panoramic_aod_enable = 1
-- panoramic_aod_rate = 2000
-- oplus_keyguard_panoramic_aod_support = 1
+The owner subsequently confirmed:
 
-Panoramic AOD mode was successfully activated.
+- AOD remains working after a phone reboot.
+- Standard AOD works.
+- Panoramic AOD works.
 
-## Test 2 — All-day AOD support
+This is a direct user-observed result on one OnePlus 12R, not yet an independently reproduced community result.
 
-**Result: This flag alone does not establish actual AOD timeout behavior.**
+**Command documentation limitation:** the exact ADB command string and setting-write method have not yet been recorded. The repository therefore documents the setting name and value, but does not invent a copy-paste command.
+
+## Test 2 — Interpretation of the all-day support flag
 
 Observed value:
 
-- oplus_keyguard_panoramic_aod_all_day_support = 0
+- `oplus_keyguard_panoramic_aod_all_day_support = 0`
 
-Earlier documentation incorrectly treated this value as proof that AOD must turn off. That conclusion was not justified. The flag reports a firmware capability/status value; it does not, by itself, prove whether the configured AOD remains visible in real use.
+This value alone does not prove that AOD turns off in actual use. The earlier conclusion that it demonstrated persistent AOD was impossible was incorrect and has been withdrawn.
 
-## Test 3 — AOD timeout behavior
+## Remaining measurements
 
-**Result: Previous conclusion withdrawn; owner reports persistent operation.**
+The following should be measured before making broader claims:
 
-System logs showed:
+- Continuous operation duration with the phone locked and untouched.
+- Battery consumption over a fixed interval.
+- Behavior on other OnePlus 12R devices and firmware builds.
+- Whether the setting remains effective after repeated reboots and firmware updates.
 
-- Panoramic AOD becoming active.
-- Refresh-rate controller activity.
-- Earlier logs were interpreted as AOD becoming hidden.
+## Summary
 
-That interpretation conflicts with the device owner's report that AOD does not turn off. The log observation alone is insufficient to establish the normal user-visible timeout behavior.
-
-## Test 4 — Sleep timeout configuration
-
-Observed:
-
-- lock_screen_lock_after_timeout = 5000
-- sleep_timeout = -1
-
-Changing the Android sleep timeout does not establish permanent AOD operation.
-
-## Test 5 — Long-term operation
-
-**Status: User reports that AOD remains on; detailed long-duration conditions are not yet documented.**
-
-Further testing is required:
-
-- Overnight AOD operation.
-- Battery consumption.
-- Behavior after reboot.
-- Behavior after SystemUI restart.
-- Behavior after OxygenOS updates.
-
-## Final conclusion
-
-The device owner reports that AOD remains on on the tested OnePlus 12R. The earlier conclusion that the all-day support flag value of 0 proves that persistent AOD is impossible was incorrect and is withdrawn. The duration, AOD mode, charging state and reboot behavior still need to be recorded in a repeatable test.
-
-## Test status
-
-| Test | Result |
+| Item | Result |
 |---|---|
-| AOD activation | Confirmed |
-| All-day support flag | Recorded as 0; not conclusive about actual behavior |
-| Actual timeout behavior | Owner reports AOD remains on |
-| Persistent operation | Reported by device owner; detailed conditions pending |
+| ADB setting applied | `keep_aod_on = 1`, owner reports success |
+| Standard AOD | Works, owner confirmed |
+| Panoramic AOD | Works, owner confirmed |
+| Persists after reboot | Yes, owner confirmed |
+| Independent reproduction | Pending |
+| Exact command syntax | Not yet recorded |
 | Battery impact | Not measured |
-| Reboot persistence | Not tested |
-
-## Test 6 — keep_aod_on setting
-
-**Result: successful owner observation; independent reproduction pending.**
-
-The OnePlus 12R owner reports that AOD started working and stopped turning off after applying the setting `keep_aod_on = 1`.
-
-Not yet recorded:
-- Exact command and method used to apply the setting.
-- AOD mode (standard or Panoramic).
-- Duration with the phone locked and untouched.
-- Charging state.
-- Persistence after reboot.
-- Battery impact.
-
-Do not publish `keep_aod_on 1` as a ready-to-run terminal command until its exact syntax and execution method are confirmed. Treat this as an owner-reported observation until reproduced by other users.
-
